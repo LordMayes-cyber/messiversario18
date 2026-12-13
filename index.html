@@ -1,133 +1,158 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f0eb">
-  <title>18 meses · Mayo 2027</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4e2">
+  <meta name="robots" content="noindex">
+  <title>Dieciocho meses</title>
+  <meta name="description" content="Una revista de un solo ejemplar, con usted en la portada.">
+  <meta property="og:title" content="Dieciocho meses">
+  <meta property="og:description" content="Una revista de un solo ejemplar, con usted en la portada.">
+  <meta property="og:image" content="https://lordmayes-cyber.github.io/messiversario18/img/1.jpeg">
+  <meta property="og:url" content="https://lordmayes-cyber.github.io/messiversario18/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400&display=swap">
   <style>
-    :root{--paper:#f3f0eb;--white:#fffefc;--ink:#111;--muted:#6d6760;--coral:#e4513d;--serif:"Didot","Bodoni MT",Georgia,serif;--body:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Helvetica,Arial,sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden}
-    img{display:block;max-width:100%}button{font:inherit}
-    :focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+    body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--letra);font-size:18px;line-height:1.65;overflow-wrap:break-word}
+    img{display:block;max-width:100%;height:auto}
+    h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+    h1,h2,h3{font-weight:400;text-wrap:balance}
+    button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    a{color:inherit;touch-action:manipulation}
+    ::selection{background:var(--acento);color:var(--fondo)}
+    :focus-visible{outline:2px solid var(--acento);outline-offset:4px}
+    .foto button{display:block;width:100%;cursor:zoom-in}
+    .foto img{width:100%}
+    .carta p{text-wrap:pretty}
+    .carta p + p{margin-top:1.15em}
+    .visor{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;border:0;padding:0;background:var(--visor,var(--fondo));color:var(--visor-tinta,var(--tinta));overflow:hidden}
+    .visor::backdrop{background:var(--visor,var(--fondo))}
+    .pista{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+    .pista::-webkit-scrollbar{display:none}
+    .pista:focus-visible{outline:0}
+    .pista figure{flex:0 0 100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:calc(64px + env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));scroll-snap-align:center;scroll-snap-stop:always}
+    .pista img{width:100%;height:100%;object-fit:contain}
+    .pista figcaption{text-align:center;font-size:17px;line-height:1.4;max-width:34em;margin:0 auto}
+    .mando{position:absolute;width:48px;height:48px;display:grid;place-items:center}
+    .mando svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .mando:disabled{opacity:.25;cursor:default}
+    .cerrar{top:calc(8px + env(safe-area-inset-top));right:8px}
+    .antes{left:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .luego{right:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    .cuenta{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:24px;font-variant-numeric:tabular-nums;pointer-events:none}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 
-    .stage{min-height:100vh;display:grid;place-items:center;padding:40px 16px;perspective:1800px}
-    .cover{position:relative;width:min(460px,92vw);aspect-ratio:3/4;overflow:hidden;background:#222;color:#fff;box-shadow:0 30px 70px #0004,6px 0 0 #ddd,8px 2px 0 #ccc;
-      transform-origin:left center;transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity .4s 1.1s}
-    .cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007 0,transparent 30%,transparent 55%,#000a 100%)}
-    .cover>*:not(img){position:relative;z-index:2}
-    .mast{margin:18px 0 0;text-align:center;font:400 clamp(64px,19vw,104px)/.9 var(--serif);letter-spacing:.04em}
-    .issue{display:flex;justify-content:space-between;padding:6px 20px 0;font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-    .lines{position:absolute!important;left:20px;right:20px;bottom:22px}
-    .lines .big{margin:0;font:400 clamp(30px,8vw,42px)/1 var(--serif)}
-    .lines .big em{color:#ffd2c9;font-style:italic}
-    .lines ul{list-style:none;margin:12px 0 0;padding:0;font:700 12px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-    .lines li::before{content:"— ";color:var(--coral)}
-    .barcode{position:absolute!important;right:16px;top:46%;width:52px;height:34px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 3px,#fff 3px 4px,transparent 4px 7px);opacity:.85}
-    .open-btn{margin-top:24px;border:0;border-radius:999px;padding:13px 26px;background:var(--ink);color:#fff;font-weight:700;letter-spacing:.06em;cursor:pointer}
-    body.opened .cover{transform:rotateY(-160deg);opacity:0}
-    .stage-inner{text-align:center}
-
-    .spread{width:min(1100px,100%);margin:0 auto;padding:30px 16px 90px}
-    .section-label{display:flex;align-items:center;gap:14px;margin:0 0 26px;font:800 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--coral)}
-    .section-label::after{content:"";flex:1;height:1px;background:#cfc7bc}
-    .feature-head{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;margin-bottom:34px}
-    .feature-head h2{margin:0;font:400 clamp(42px,7vw,84px)/.95 var(--serif)}
-    .feature-head p{margin:0;color:var(--muted);font:italic 19px/1.55 var(--body);border-left:3px solid var(--coral);padding-left:18px}
-    .editorial{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:12px}
-    .editorial figure{position:relative;margin:0;overflow:hidden;cursor:zoom-in;background:#ddd}
-    .editorial img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15);transition:transform .6s,filter .6s}
-    .editorial figure:hover img{transform:scale(1.04);filter:none}
-    .editorial figcaption{position:absolute;left:0;bottom:0;padding:6px 10px;background:var(--white);font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase}
-    .e1{grid-column:span 3;grid-row:span 4}.e2{grid-column:span 3;grid-row:span 2}.e3{grid-column:span 2;grid-row:span 2}.e4{grid-column:span 1;grid-row:span 2}
-    .e5{grid-column:span 2;grid-row:span 3}.e6{grid-column:span 2;grid-row:span 3}.e7{grid-column:span 2;grid-row:span 3}.e8{grid-column:span 6;grid-row:span 3}
-    .e8 img{object-position:center 35%}
-    .pull{grid-column:span 6;display:grid;place-items:center;padding:30px 10px;text-align:center;font:italic 400 clamp(26px,4vw,40px)/1.25 var(--serif);border-block:1px solid var(--ink)}
-
-    .viewer{border:0;padding:0;background:transparent;max-width:92vw}
-    .viewer::backdrop{background:#111e}
-    .viewer img{max-height:82vh;width:auto;margin:auto}
-    .viewer button{display:block;margin:14px auto 0;border:0;border-radius:999px;padding:10px 20px;background:#fff;cursor:pointer;font-weight:700}
-
-    .letter{background:var(--white);padding:90px 16px}
-    .letter .inner{width:min(960px,100%);margin:0 auto}
-    .letter h3{margin:0 0 6px;font:400 clamp(38px,6vw,64px)/1 var(--serif)}
-    .letter .deck{margin:0 0 34px;color:var(--muted);font:italic 19px var(--body)}
-    .cols{columns:2 300px;column-gap:44px;column-rule:1px solid #e4ddd3}
-    .cols p{margin:0 0 16px;font:18px/1.8 var(--body)}
-    .cols p:first-child::first-letter{float:left;margin:6px 10px 0 0;font:400 78px/.8 var(--serif);color:var(--coral)}
-    .sign{text-align:right;font:italic 22px var(--body)!important;color:var(--coral)}
-    footer{padding:30px 16px 44px;text-align:center;color:var(--muted);font-size:13px;background:var(--white);border-top:1px solid #e4ddd3}
-    @media(max-width:760px){.feature-head{grid-template-columns:1fr}.editorial{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
-      .editorial figure{grid-column:span 1!important;grid-row:auto!important;aspect-ratio:3/4}.e1,.e8{grid-column:span 2!important;aspect-ratio:4/3!important}.pull{grid-column:span 2}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+    /* Una revista: la portada es ella y cada foto tiene su pagina. */
+    :root{--fondo:#fff;--tinta:#151313;--acento:#a3263a;--letra:"Bodoni Moda",Georgia,serif}
+    ::selection{color:#fff}
+    .portada{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#ddd6d3}
+    .portada .foto,.portada .foto button{height:100%}
+    .portada .foto img{height:100%;object-fit:cover;object-position:46% 60%}
+    .portada figcaption{display:none}
+    .portada h1{position:absolute;inset:calc(6px + env(safe-area-inset-top)) 0 auto;text-align:center;font-weight:500;font-size:min(34.5vw,30svh);line-height:.95;letter-spacing:-.04em;margin-left:-.04em;pointer-events:none}
+    .portada .lineas{position:absolute;inset:auto 0 0;padding:120px 22px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(#0000,rgb(20 12 12/.72));color:#fff;pointer-events:none}
+    .lineas p:first-child{font-size:clamp(32px,9vw,54px);line-height:1.08;max-width:12em}
+    .lineas p + p{margin-top:10px;font-size:18px}
+    .paginas{max-width:1180px;margin:0 auto;padding:90px 0 0;display:grid;gap:80px}
+    .paginas figcaption{padding:12px 22px 0;font-size:18px;font-style:italic;line-height:1.35}
+    .paginas .dentro{padding:0 22px}
+    .paginas .dentro figcaption{padding-left:0}
+    .par{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:end}
+    .par img{aspect-ratio:3/4.4;object-fit:cover}
+    .par figcaption{padding-right:8px}
+    .cita{padding:20px 22px;font-size:clamp(34px,9.4vw,66px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance;max-width:16em}
+    .carta{max-width:1000px;margin:0 auto;padding:130px 22px calc(120px + env(safe-area-inset-bottom));font-size:19px;line-height:1.7}
+    .carta h2{font-size:clamp(38px,10.6vw,76px);line-height:1.04;letter-spacing:-.02em;margin-bottom:36px;max-width:9em}
+    .carta .texto{font-weight:450}
+    .carta .texto p:first-child::first-letter{float:left;font-size:82px;line-height:.78;padding:8px 10px 0 0;color:var(--acento)}
+    .carta .firma{font-style:italic;margin-top:1.8em}
+    @media(min-width:800px){.paginas{grid-template-columns:1fr 1fr;gap:90px 60px;padding:120px 40px 0;align-items:center}.paginas .par,.paginas .cita,.paginas .doble{grid-column:1/-1}.paginas .doble{max-width:900px;margin:0 auto}.par{gap:60px}.paginas figcaption{padding-left:0}.portada{display:grid;grid-template-columns:1fr auto;background:#fff}.portada .foto{grid-column:2;width:min(50vw,78svh)}.portada h1{inset:calc(50% - .62em) auto auto 4vw;font-size:min(15.5vw,40svh);margin:0}.portada .lineas{right:50vw;padding:0 4vw 6svh;background:none;color:inherit}.carta .texto{columns:2;column-gap:54px}}
   </style>
 </head>
 <body>
-  <header class="stage">
-    <div class="stage-inner">
-      <article class="cover" aria-label="Portada de la revista">
-        <img src="img/1.jpeg" alt="Foto de portada de nosotros">
-        <div class="issue"><span>Edición especial</span><span>Mayo 2027 · Nº 18</span></div>
-        <p class="mast">AMOR</p>
-        <span class="barcode" aria-hidden="true"></span>
-        <div class="lines">
-          <p class="big">La mujer <em>del año</em>,<br>y de mi vida</p>
-          <ul><li>18 meses de historia</li><li>Reportaje exclusivo con fotos</li><li>Una carta que nadie más ha leído</li></ul>
-        </div>
-      </article>
-      <button class="open-btn" type="button" id="abrir">Abrir la revista →</button>
-    </div>
-  </header>
-
-  <main id="interior">
-    <section class="spread">
-      <p class="section-label">Reportaje de portada</p>
-      <div class="feature-head">
-        <h2>Dieciocho meses de estilo propio</h2>
-        <p>Una sesión de fotos sin poses ni maquillaje profesional: solo nosotros, siendo felices. Toque cualquier foto para verla completa.</p>
+  <main>
+    <header class="portada">
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos riendo muy juntos frente a la puerta"><img src="img/1.jpeg" width="960" height="1280" alt="Los dos riendo muy juntos frente a la puerta" decoding="async"></button><figcaption>La portada</figcaption></figure>
+      <h1>AMOR</h1>
+      <div class="lineas">
+        <p>La mujer del año, y de mi vida</p>
+        <p>Dieciocho meses. Mayo de 2027</p>
       </div>
-      <div class="editorial">
-        <figure class="e1"><img src="img/2.jpeg" alt="Foto 2 de nosotros" loading="lazy"><figcaption>Look: enamorados</figcaption></figure>
-        <figure class="e2"><img src="img/3.jpeg" alt="Foto 3 de nosotros" loading="lazy"><figcaption>Momento natural</figcaption></figure>
-        <figure class="e3"><img src="img/4.jpeg" alt="Foto 4 de nosotros" loading="lazy"><figcaption>Sonrisa de portada</figcaption></figure>
-        <figure class="e4"><img src="img/5.jpeg" alt="Foto 5 de nosotros" loading="lazy"><figcaption>Detalle</figcaption></figure>
-        <div class="pull">“Ella no sigue tendencias: las crea, y yo me enamoro de cada una”.</div>
-        <figure class="e5"><img src="img/6.jpeg" alt="Foto 6 de nosotros" loading="lazy"><figcaption>Fuera de cámara</figcaption></figure>
-        <figure class="e6"><img src="img/7.jpeg" alt="Foto 7 de nosotros" loading="lazy"><figcaption>Toma favorita</figcaption></figure>
-        <figure class="e7"><img src="img/1.jpeg" alt="Foto 1 de nosotros" loading="lazy"><figcaption>La portada</figcaption></figure>
-        <figure class="e8"><img src="img/8.jpeg" alt="Foto 8 de nosotros" loading="lazy"><figcaption>Cierre de la sesión</figcaption></figure>
+    </header>
+    <section class="paginas" aria-label="Siete páginas de fotos">
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos sonriendo dentro del agua"><img src="img/2.jpeg" width="960" height="1280" alt="Los dos sonriendo dentro del agua" loading="lazy" decoding="async"></button><figcaption>Sonrisa de portada</figcaption></figure>
+      <figure class="foto dentro"><button type="button" aria-label="Ver en grande: Ella con la mano en la mejilla de él"><img src="img/3.jpeg" width="960" height="1280" alt="Ella con la mano en la mejilla de él" loading="lazy" decoding="async"></button><figcaption>Toma favorita</figcaption></figure>
+      <div class="par">
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados junto al mural"><img src="img/4.jpeg" width="960" height="1280" alt="Los dos abrazados junto al mural" style="object-position:28% 50%" loading="lazy" decoding="async"></button><figcaption>Vestidos para salir</figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos abrazados frente al mural de Tokio"><img src="img/5.jpeg" width="960" height="1280" alt="Los dos abrazados frente al mural de Tokio" style="object-position:0% 50%" loading="lazy" decoding="async"></button><figcaption>En locación</figcaption></figure>
       </div>
+      <p class="cita">Ella no sigue tendencias: las crea, y yo me enamoro de cada una.</p>
+      <figure class="foto doble"><button type="button" aria-label="Ver en grande: Los dos amarrados en un juego de la feria"><img src="img/6.jpeg" width="1280" height="960" alt="Los dos amarrados en un juego de la feria" loading="lazy" decoding="async"></button><figcaption>Fuera de cámara</figcaption></figure>
+      <figure class="foto dentro"><button type="button" aria-label="Ver en grande: Los dos abrazados en el agua"><img src="img/7.jpeg" width="960" height="1280" alt="Los dos abrazados en el agua" loading="lazy" decoding="async"></button><figcaption>Momento natural</figcaption></figure>
+      <figure class="foto"><button type="button" aria-label="Ver en grande: Los dos cachete con cachete de noche"><img src="img/8.jpeg" width="1280" height="960" alt="Los dos cachete con cachete de noche" loading="lazy" decoding="async"></button><figcaption>Cierre de la sesión</figcaption></figure>
     </section>
-
-    <section class="letter">
-      <div class="inner">
-        <p class="section-label">Carta del editor</p>
-        <h3>Para la mujer de la portada</h3>
-        <p class="deck">Mayo de 2027 · Edición de 18 meses · Escrita a mano por el editor, que está perdidamente enamorado</p>
-        <div class="cols">
-          <p>Hoy cumplimos dieciocho meses, un año y medio de nosotros. Si alguien me preguntara quién merece la portada de este año, no tendría que pensarlo: es usted, siempre usted.</p>
-          <p>Admiro la mujer que es: trabajadora, dedicada, tierna, fuerte cuando hace falta y suave cuando el día lo pide. Admiro cómo se esfuerza en lo que hace y cómo cuida a la gente que quiere, incluyéndome.</p>
-          <p>En este año y medio me ha enseñado que el amor se demuestra en los detalles: en un mensaje a tiempo, en una paciencia que no se acaba, en un abrazo sin decir nada. Gracias por cada uno de ellos.</p>
-          <p>Que esta edición le recuerde lo bonita que es por dentro y por fuera, y lo afortunado que soy de que me haya elegido. Feliz mesiversario, mi reina. La amo.</p>
-          <p class="sign">El editor, su novio ♥</p>
-        </div>
+    <section class="carta">
+      <h2>Para la mujer de la portada</h2>
+      <div class="texto">
+      <p>Hoy cumplimos dieciocho meses, un año y medio de nosotros. Si alguien me preguntara quién merece la portada de este año, no tendría que pensarlo: es usted, siempre usted.</p>
+      <p>Admiro la mujer que es: trabajadora, dedicada, tierna, fuerte cuando hace falta y suave cuando el día lo pide. Admiro cómo se esfuerza en lo que hace y cómo cuida a la gente que quiere, incluyéndome.</p>
+      <p>En este año y medio me ha enseñado que el amor se demuestra en los detalles: en un mensaje a tiempo, en una paciencia que no se acaba, en un abrazo sin decir nada. Gracias por cada uno de ellos.</p>
+      <p>Que esta edición le recuerde lo bonita que es por dentro y por fuera, y lo afortunado que soy de que me haya elegido. Feliz mesiversario, mi reina. La amo.</p>
+      <p class="firma">El editor, su novio</p>
       </div>
     </section>
   </main>
-  <footer>Hecho especialmente para usted · Mayo 2027 · Ejemplar único, no está a la venta</footer>
-  <dialog class="viewer" id="visor"><img id="vimg" src="" alt=""><button type="button" id="cerrar">Cerrar</button></dialog>
+
+  <dialog class="visor" id="visor" aria-label="Nuestras fotos en grande">
+    <div class="pista" id="pista" tabindex="0" aria-label="Deslice para ver más fotos"></div>
+    <button class="mando cerrar" type="button" id="cerrar" aria-label="Cerrar" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="mando antes" type="button" id="antes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <button class="mando luego" type="button" id="luego" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
 
   <script>
-    const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('abrir').onclick=()=>{document.body.classList.add('opened');setTimeout(()=>document.getElementById('interior').scrollIntoView({behavior:calma?'auto':'smooth'}),calma?0:1000)};
-    const visor=document.getElementById('visor'),vimg=document.getElementById('vimg');
-    document.querySelectorAll('.editorial figure').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');
-      const open=()=>{const i=f.querySelector('img');vimg.src=i.src;vimg.alt=i.alt;visor.showModal()};
-      f.onclick=open;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
-    document.getElementById('cerrar').onclick=()=>visor.close();visor.onclick=e=>{if(e.target===visor)visor.close()};
+    const $ = id => document.getElementById(id);
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    document.documentElement.classList.add('js');
+
+    /* Visor: toque una foto para verla en grande */
+    const visor = $('visor'), pista = $('pista'), fotos = [...document.querySelectorAll('.foto')];
+    let actual = 0, espera;
+    fotos.forEach((f, i) => {
+      const de = f.querySelector('img'), s = document.createElement('figure'), pie = document.createElement('figcaption'), img = new Image(de.width, de.height);
+      img.alt = de.alt; img.loading = 'lazy'; img.src = de.getAttribute('src');
+      pie.textContent = f.querySelector('figcaption')?.textContent ?? '';
+      s.append(img, pie); pista.append(s);
+      f.querySelector('button')?.addEventListener('click', () => verFoto(i));
+    });
+    function pintar(i) {
+      actual = i; $('cuenta').textContent = `${i + 1} de ${fotos.length}`;
+      $('antes').disabled = i === 0; $('luego').disabled = i === fotos.length - 1;
+    }
+    function ir(i, suave) {
+      i = Math.max(0, Math.min(fotos.length - 1, i));
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: suave && !quieto.matches ? 'smooth' : 'instant' });
+      pintar(i);
+    }
+    function verFoto(i) { visor.showModal(); ir(i, false); }
+    pista.addEventListener('scroll', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => { if (visor.open) pintar(Math.round(pista.scrollLeft / pista.clientWidth)); }, 90);
+    }, { passive: true });
+    $('antes').onclick = () => ir(actual - 1, true);
+    $('luego').onclick = () => ir(actual + 1, true);
+    $('cerrar').onclick = () => visor.close();
+    visor.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1, true); }
+    });
+    addEventListener('resize', () => { if (visor.open) ir(actual, false); });
+    document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => verFoto(b.dataset.ver - 1)));
   </script>
 </body>
 </html>
