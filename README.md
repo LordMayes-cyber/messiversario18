@@ -1,6 +1,6 @@
 # Dieciocho meses
 
-Una revista de un solo ejemplar, con usted en la portada.
+Una cámara con ocho fotos adentro. Y algo más.
 
 Sitio: https://lordmayes-cyber.github.io/messiversario18/
 
